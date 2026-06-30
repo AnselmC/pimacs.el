@@ -2,6 +2,8 @@
 
 An Emacs client for [Pi Coding Agent](https://pi.dev/)
 
+![screenshot](docs/screenshot.png)
+
 ## Setup
 
 ### Install the Pi Agent

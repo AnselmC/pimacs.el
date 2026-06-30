@@ -57,9 +57,6 @@ Pi is an Emacs client for Pi Coding Agent.
 * Introduction::
 * Setup::
 * Usage::
-* Slash Commands::
-* File Name Completion::
-* Bash::
 * Sandbox::
 * How It Works::
 * Keybindings::
@@ -114,25 +111,29 @@ The chat buffer is read-only except for the prompt input area.  Use
 @kbd{i} from anywhere in the chat buffer to move point to the prompt
 input area.
 
-Use @kbd{M-x pi-send-region} from any buffer to append the selected
-region to the prompt input.
+@menu
+* Slash Commands::
+* File Name Completion::
+* Bash::
+* Sending Context::
+@end menu
 
 @node Slash Commands
-@chapter Slash Commands
+@section Slash Commands
 
 @uref{https://pi.dev/docs/latest/usage#slash-commands, Slash commands}
-support completion in the prompt buffer.  Type @code{/} and press
+support completion in the prompt buffer.  Type @kbd{/} and press
 @kbd{C-M-i} (or any key bound to completion) to see available commands.
 
 @node File Name Completion
-@chapter File Name Completion
+@section File Name Completion
 
-Type @code{@@} followed by a partial file path to trigger file name
+Type @kbd{@@} followed by a partial file path to trigger file name
 completion in the prompt buffer.  The completion backend is controlled
 by @code{pi-file-completion-backend}.
 
 @node Bash
-@chapter Bash
+@section Bash
 
 Prefix a command with @code{!} to run it in Bash.  Use @code{!!} to
 run a command without adding it to the conversation context.
@@ -140,6 +141,19 @@ run a command without adding it to the conversation context.
 @example
 ! echo "hello"
 @end example
+
+@node Sending Context
+@section Sending Context
+
+You can send contextual information from any buffer to the Pi chat
+prompt.
+
+@multitable @columnfractions .35 .65
+@headitem Command @tab Description
+@item @code{pi-send-region} @tab Append the selected region to the prompt input.
+@item @code{pi-send-filename} @tab Append the current buffer's filename (prefixed with @code{@@}) to the prompt input.
+@item @code{pi-send-flycheck-errors} @tab Append the Flycheck errors at point to the prompt input.  Falls back to all current errors in the buffer when there are none at point.
+@end multitable
 
 @node Sandbox
 @chapter Sandbox
@@ -258,7 +272,7 @@ List of additional flags to provide when starting pi.
 
 @defopt pi-log-rpc @code{nil}
 
-When non-nil, log all RPC JSON to `pi-log-rpc-file'.
+When non-nil, log all RPC JSON to @code{pi-log-rpc-file}.
 @end defopt
 
 @defopt pi-log-rpc-file @code{"/tmp/pi.el.log"}
@@ -269,8 +283,8 @@ File to write RPC JSON log entries to.
 @defopt pi-file-completion-backend @code{project}
 
 Completion backend for @-prefixed file paths in prompts.
-`project' uses `project-files' to list files in the current project.
-`file' uses `file-name-all-completions' to list files under the project root.
+@code{project} uses @code{project-files} to list files in the current project.
+@code{file} uses @code{file-name-all-completions} to list files under the project root.
 @end defopt
 
 @defopt pi-prompt-history-max-size @code{500}
@@ -287,11 +301,11 @@ Maximum number of recent sessions to list when resuming a session.
 
 Default streaming behavior for prompts.
 
-`steer': Queue the message while the agent is running.  It is delivered
+@code{steer}: Queue the message while the agent is running.  It is delivered
 after the current assistant turn finishes executing its tool calls,
 before the next LLM call.
 
-`followUp': Wait until the agent finishes.  Message is delivered only
+@code{followUp}: Wait until the agent finishes.  Message is delivered only
 when agent stops.
 @end defopt
 

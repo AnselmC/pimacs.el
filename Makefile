@@ -70,7 +70,7 @@ define ESCRIPT
               (let* ((name (cadr sexp))
                      (default-raw (pp-to-string (eval (car (cddr sexp)) t)))
                      (default-str (string-trim default-raw))
-                     (doc (cadr (cddr sexp))))
+                     (doc (replace-regexp-in-string "`\\([^']*\\)'" "@code{\\1}" (cadr (cddr sexp)))))
                 (if (string-match-p "\n" default-str)
                     (princ (format "@defopt %s\n\n@lisp\n%s\n@end lisp\n\n%s\n@end defopt\n\n" name default-str doc))
                   (princ (format "@defopt %s @code{%s}\n\n%s\n@end defopt\n\n" name default-str doc)))))

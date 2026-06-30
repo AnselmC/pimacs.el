@@ -25,9 +25,6 @@ Pi is an Emacs client for Pi Coding Agent.
 * Introduction::
 * Setup::
 * Usage::
-* Slash Commands::
-* File Name Completion::
-* Bash::
 * Sandbox::
 * How It Works::
 * Keybindings::
@@ -72,7 +69,7 @@ Add the following to your Emacs configuration:
        :commands (pi-chat))
 
 
-File: pi.info,  Node: Usage,  Next: Slash Commands,  Prev: Setup,  Up: Top
+File: pi.info,  Node: Usage,  Next: Sandbox,  Prev: Setup,  Up: Top
 
 3 Usage
 *******
@@ -85,34 +82,38 @@ chats on the same project.
 ‘RET’ to submit a prompt and ‘C-j’ to insert a newline.  Press ‘i’ from
 anywhere in the chat buffer to move point to the prompt input area.
 
-   Use ‘M-x pi-send-region’ from any buffer to append the selected
-region to the prompt input.
+* Menu:
+
+* Slash Commands::
+* File Name Completion::
+* Bash::
+* Sending Context::
 
 
-File: pi.info,  Node: Slash Commands,  Next: File Name Completion,  Prev: Usage,  Up: Top
+File: pi.info,  Node: Slash Commands,  Next: File Name Completion,  Up: Usage
 
-4 Slash Commands
-****************
+3.1 Slash Commands
+==================
 
 Slash commands (https://pi.dev/docs/latest/usage#slash-commands) support
 completion in the prompt buffer.  Type ‘/’ and press ‘C-M-i’ (or any key
 bound to completion) to see available commands.
 
 
-File: pi.info,  Node: File Name Completion,  Next: Bash,  Prev: Slash Commands,  Up: Top
+File: pi.info,  Node: File Name Completion,  Next: Bash,  Prev: Slash Commands,  Up: Usage
 
-5 File Name Completion
-**********************
+3.2 File Name Completion
+========================
 
 Type ‘@’ followed by a partial file path to trigger file name completion
 in the prompt buffer.  The completion backend is controlled by
 ‘pi-file-completion-backend’.
 
 
-File: pi.info,  Node: Bash,  Next: Sandbox,  Prev: File Name Completion,  Up: Top
+File: pi.info,  Node: Bash,  Next: Sending Context,  Prev: File Name Completion,  Up: Usage
 
-6 Bash
-******
+3.3 Bash
+========
 
 Prefix a command with ‘!’ to run it in Bash.  Use ‘!!’ to run a command
 without adding it to the conversation context.
@@ -120,9 +121,29 @@ without adding it to the conversation context.
      ! echo "hello"
 
 
-File: pi.info,  Node: Sandbox,  Next: How It Works,  Prev: Bash,  Up: Top
+File: pi.info,  Node: Sending Context,  Prev: Bash,  Up: Usage
 
-7 Sandbox
+3.4 Sending Context
+===================
+
+You can send contextual information from any buffer to the Pi chat
+prompt.
+
+Command                   Description
+--------------------------------------------------------------------------
+‘pi-send-region’          Append the selected region to the prompt
+                          input.
+‘pi-send-filename’        Append the current buffer's filename
+                          (prefixed with ‘@’) to the prompt input.
+‘pi-send-flycheck-errors’ Append the Flycheck errors at point to the
+                          prompt input.  Falls back to all current
+                          errors in the buffer when there are none at
+                          point.
+
+
+File: pi.info,  Node: Sandbox,  Next: How It Works,  Prev: Usage,  Up: Top
+
+4 Sandbox
 *********
 
 To run Pi inside a sandbox, customize ‘pi-executable’ and ‘pi-flags’:
@@ -134,7 +155,7 @@ To run Pi inside a sandbox, customize ‘pi-executable’ and ‘pi-flags’:
 
 File: pi.info,  Node: How It Works,  Next: Keybindings,  Prev: Sandbox,  Up: Top
 
-8 How It Works
+5 How It Works
 **************
 
 Emacs starts Pi in RPC mode (documentation
@@ -148,10 +169,10 @@ currently exposed through the RPC API.
 
 File: pi.info,  Node: Keybindings,  Next: Custom Variables,  Prev: How It Works,  Up: Top
 
-9 Keybindings
+6 Keybindings
 *************
 
-9.1 Chat Buffer Keybindings
+6.1 Chat Buffer Keybindings
 ===========================
 
 Key            Command                Description
@@ -168,7 +189,7 @@ Key            Command                Description
 ‘i’            ‘pi-focus-prompt’      Focus the prompt input field
 ‘q’            ‘pi-quit-chat’         Quit the chat buffer
 
-9.2 Prompt Input Keybindings
+6.2 Prompt Input Keybindings
 ============================
 
 Key            Command                Description
@@ -187,8 +208,8 @@ Key            Command                Description
 
 File: pi.info,  Node: Custom Variables,  Prev: Keybindings,  Up: Top
 
-10 Custom Variables
-*******************
+7 Custom Variables
+******************
 
  -- User Option: pi-use-ansi-colors t
 
@@ -212,7 +233,7 @@ File: pi.info,  Node: Custom Variables,  Prev: Keybindings,  Up: Top
 
  -- User Option: pi-log-rpc nil
 
-     When non-nil, log all RPC JSON to 'pi-log-rpc-file'.
+     When non-nil, log all RPC JSON to ‘pi-log-rpc-file’.
 
  -- User Option: pi-log-rpc-file "/tmp/pi.el.log"
 
@@ -220,9 +241,9 @@ File: pi.info,  Node: Custom Variables,  Prev: Keybindings,  Up: Top
 
  -- User Option: pi-file-completion-backend project
 
-     Completion backend for prefixed file paths in prompts.  'project'
-     uses 'project-files' to list files in the current project.  'file'
-     uses 'file-name-all-completions' to list files under the project
+     Completion backend for prefixed file paths in prompts.  ‘project’
+     uses ‘project-files’ to list files in the current project.  ‘file’
+     uses ‘file-name-all-completions’ to list files under the project
      root.
 
  -- User Option: pi-prompt-history-max-size 500
@@ -237,11 +258,11 @@ File: pi.info,  Node: Custom Variables,  Prev: Keybindings,  Up: Top
 
      Default streaming behavior for prompts.
 
-     'steer': Queue the message while the agent is running.  It is
+     ‘steer’: Queue the message while the agent is running.  It is
      delivered after the current assistant turn finishes executing its
      tool calls, before the next LLM call.
 
-     'followUp': Wait until the agent finishes.  Message is delivered
+     ‘followUp’: Wait until the agent finishes.  Message is delivered
      only when agent stops.
 
  -- User Option: pi-slash-commands
@@ -339,16 +360,17 @@ File: pi.info,  Node: Custom Variables,  Prev: Keybindings,  Up: Top
 
 Tag Table:
 Node: Top539
-Node: Introduction842
-Node: Setup1091
-Node: Usage1666
-Node: Slash Commands2258
-Node: File Name Completion2589
-Node: Bash2903
-Node: Sandbox3152
-Node: How It Works3513
-Node: Keybindings3978
-Node: Custom Variables5938
+Node: Introduction789
+Node: Setup1038
+Node: Usage1613
+Node: Slash Commands2181
+Node: File Name Completion2504
+Node: Bash2824
+Node: Sending Context3087
+Node: Sandbox3869
+Node: How It Works4231
+Node: Keybindings4696
+Node: Custom Variables6656
 
 End Tag Table
 
