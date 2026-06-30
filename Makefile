@@ -13,7 +13,7 @@ cask: $(CASK_DIR)
 .PHONY: compile
 compile: cask
 	cask emacs -batch -L . -L test \
-	  -f batch-byte-compile $$(cask files); \
+	  -f batch-byte-compile pi.el pi-section.el pi-edit.el; \
 	  (ret=$$? ; cask clean-elc && exit $$ret)
 
 .PHONY: test
