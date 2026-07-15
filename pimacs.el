@@ -177,6 +177,7 @@ when agent stops."
     ("cycle-thinking-level" pimacs-cycle-thinking-level 0 "Cycle through thinking levels")
     ("set-steering-mode" pimacs-set-steering-mode 0 "Set steering mode")
     ("set-follow-up-mode" pimacs-set-follow-up-mode 0 "Set follow-up mode")
+    ("dequeue" pimacs-dequeue 0 "Restore queued messages to the prompt for editing")
     ("fork" pimacs-fork 0 "Create a new session from a previous user message")
     ("clone" pimacs-clone 0 "Duplicate the current active branch into a new session")
     ("copy" pimacs-copy 0 "Copy last assistant message to clipboard")
@@ -1955,6 +1956,30 @@ FIELDS is a list of (LABEL . KEY) where KEY is a plist key."
               (pimacs--widget-save-excursion
                 (pimacs-section--create-section 'info pimacs-section--root-section
                   (insert (format "Follow-up mode set to: %s" (cdr choice)))))))))))))
+
+(defun pimacs-dequeue ()
+  "Restore queued steering and follow-up messages to the prompt for editing.
+Clears the agent's pending message queue and appends the queued text to
+the prompt widget, so it can be edited and resubmitted."
+  (interactive)
+  (pimacs--with-chat-buffer
+    (pimacs--send-command
+     "dequeue" '()
+     (pimacs--on-response-success-callback resp
+       (let* ((data (plist-get resp :data))
+              (items (append (plist-get data :steering)
+                             (plist-get data :followUp))))
+         (if (null items)
+             (message "No queued messages")
+           (let ((current (widget-value pimacs--prompt-widget)))
+             (widget-value-set pimacs--prompt-widget
+                               (string-join
+                                (if (string-empty-p current)
+                                    items
+                                  (cons current items))
+                                "\n\n"))
+             (widget-setup))
+           (pimacs-focus-prompt)))))))
 
 (defun pimacs-cycle-thinking-level ()
   "Cycle to the next thinking level."
